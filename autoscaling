@@ -1,0 +1,151 @@
+What is Autoscaling
+
+Autoscaling is a cloud computing feature that automatically increases or decreases computing resources based on application workload, traffic, or resource utilization.
+
+It helps applications handle changing workloads without requiring manual intervention.
+
+For example:
+
+When website traffic increases, autoscaling adds more servers.
+
+When website traffic decreases, autoscaling removes unnecessary servers.
+
+This helps maintain application performance while reducing infrastructure costs.
+
+ Types of Autoscaling
+
+1) Horizontal Scaling (Scale Out / Scale In)
+Adds more servers when workload increases.
+
+Removes servers when workload decreases.
+
+Commonly used with load balancers and distributed applications.
+
+Example:
+
+Normal traffic: 2 servers.
+
+High traffic: 5 servers.
+
+Low traffic: 2 servers.
+
+2) Vertical Scaling (Scale Up / Scale Down)
+Increases the CPU, RAM, or capacity of an existing server.
+
+Decreases resources when workload reduces.
+
+May require restarting or replacing the instance, depending on the platform.
+
+Example:
+
+Normal: 2 CPU cores and 4 GB RAM.
+
+High workload: 8 CPU cores and 16 GB RAM.
+
+3) Predictive Autoscaling
+Uses historical traffic and workload patterns.
+
+Predicts future resource requirements.
+
+Scales resources before traffic increases.
+
+Example: Automatically adding servers before expected peak shopping hours.Scheduled Autoscaling
+
+4)Scheduled Autoscaling
+Scales resources at predefined times.
+
+Useful when workloads follow predictable schedules.
+
+Example:
+
+9 AM: Increase servers.
+
+10 PM: Decrease servers.
+
+HOW TO CREATE AUTO SCALING
+
+Step 1: Create a Launch Template
+
+Login to AWS Console.
+
+Search for EC2.
+
+Select Launch Templates.
+
+Click Create launch template.
+
+Enter the template name, for example my-app-template.
+
+Select an Amazon Machine Image (AMI), such as Amazon Linux.
+
+Select instance type, such as t2.micro (if available in your region).
+
+Select or create a security group.
+
+Configure key pair if SSH access is required.
+
+Click Create launch template
+
+Step 2: Create an Auto Scaling Group
+Open EC2 Console.
+
+Select Auto Scaling Groups.
+
+Click Create Auto Scaling group.
+
+Enter the name: my-app-asg.
+
+Select the launch template created in Step 1.
+
+Click Next.
+
+Step 3: Select Network Settings
+
+Select your VPC.
+
+Select at least two subnets in different Availability Zones.
+
+Step 4: Configure Load Balancer (Optional but Recommended)
+
+Click Next.
+Select Attach to an existing load balancer or create a new load balancer.
+
+Select Application Load Balancer for web applications.
+
+Configure the target group.
+
+Enable health checks.
+
+Continue to the next step.
+
+Step 5: Configure Group Size
+
+Step 6: Configure Scaling Policy
+
+Select Target tracking scaling policy.
+
+Enter policy name: cpu-scaling-policy.
+
+Select metric: Average CPU Utilization.
+
+Set target value: 50%.
+
+Set instance warm-up: for example, 300 seconds.
+
+Step 7: Configure Notifications (Optional)
+
+Enable notifications if required.
+
+Select an Amazon SNS topic.
+
+Configure notifications for launching or terminating instances.
+
+Step 9: Review and Create
+
+Enable scale-in to allow instances to be removed when demand decreases.
+
+Review all configurations.
+
+Verify minimum, desired, and maximum capacity.
+
+Click Create Auto Scaling group.
